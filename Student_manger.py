@@ -29,7 +29,7 @@ def loadStudents():
             except ValueError:
                 pass                          
 
-def saveStudents():
+def saveStudents(): # We save the student data to a text file.
     
     file = open("studentMarks.txt", "w")
     file.write(str(len(students)) + "\n")
@@ -103,7 +103,7 @@ def numberUsed(number):
     return False
 
 
-def selectStudent():
+def selectStudent(): # We ask the user to select a student by name or number and return the student record.
     
     if not dataLoaded():
         return None
@@ -144,7 +144,7 @@ def viewOne():
 
 
 
-def showHighest():
+def showHighest(): # We find the student with the highest overall mark and display their record.
     if dataLoaded():
         best = max(students, key=getPercent)
         showText("HIGHEST OVERALL MARK\n\n" + formatStudent(best))
@@ -174,7 +174,7 @@ def sortStudents():
 
 
 
-def addStudent():
+def addStudent(): # We ask the user for the student details and add them to the list.
     number = simpledialog.askinteger("Add student", "Student number (1000-9999):",
                                      minvalue=1000, maxvalue=9999)
     if number is None:
