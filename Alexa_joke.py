@@ -27,7 +27,6 @@ def tellJoke(): # I have taken help from AI for this part.
         mylabel.config(text="Could not find randomjokes.txt")
         return
 
-    # random number from 0 up to the number of jokes (uses Tk's own random)
     number = int(float(root.tk.eval("expr rand()")) * len(jokes))
 
     line = jokes[number].strip().lstrip("- ")
@@ -38,7 +37,7 @@ def tellJoke(): # I have taken help from AI for this part.
     mylabel2.config(text="")
     mybutton2.config(state="normal")
     mybutton3.config(state="normal")
-#___________________________________________________________________________________________
+
 
 def showPunchline():
     mylabel2.config(text=current_punchline)
