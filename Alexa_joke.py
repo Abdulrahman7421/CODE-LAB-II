@@ -8,6 +8,12 @@ root.title("joke assistant")
 root.geometry("400x400")
 root.resizable(0, 0)
 
+try:
+    app_icon = PhotoImage(file="joke_icon.png")
+    root.iconphoto(True, app_icon)
+except TclError:
+    pass
+
 
 def loadJokes():
     try:
@@ -20,7 +26,7 @@ def loadJokes():
         pass
 
 
-def tellJoke(): # I have taken help from AI for this part.
+def tellJoke():
     global current_punchline
 
     if len(jokes) == 0:
