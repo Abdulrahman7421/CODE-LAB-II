@@ -54,12 +54,16 @@ def loadImage(filename):
 correct_image = loadImage("correct.png")
 wrong_image = loadImage("wrong.png")
 
+app_icon = loadImage("icon.png")   # We use the icon for the windows
+if app_icon is not None:
+    root.iconphoto(True, app_icon)
+
 def clearWindow():
     """Remove everything from the window so a new screen can be drawn."""
     for widget in root.winfo_children():
         widget.destroy()
 
-def addTitle(text, background="yellow", text_color="blue", outline=None):
+def addTitle(text, background="yellow", text_color="blue", outline=None):  # We add our outline colour for the title.
     """Put a coloured title at the top of the screen (with an optional coloured outline)."""
     title = Label(root, text=text, bg=background, fg=text_color,
                   font=("Arial", 20), width=22)
@@ -67,7 +71,7 @@ def addTitle(text, background="yellow", text_color="blue", outline=None):
         title.config(highlightbackground=outline, highlightthickness=4)
     title.pack(pady=15)
 
-def addBottomButtons(show_menu):
+def addBottomButtons(show_menu):   # We add the back to menu option and the quit option for the user.
     """Add the 'Back to Menu' (optional) and 'Quit' buttons at the bottom."""
     frame = Frame(root)
     frame.pack(side=BOTTOM, pady=12)
@@ -85,7 +89,7 @@ def confirmMenu():
     if messagebox.askyesno("Back to menu", "Leave this quiz and go back to the menu?"):
         displayMenu()
 
-def showImage(image):
+def showImage(image): # We add the image.
     """Show a picture in the picture label under the message."""
     if image is not None:
         game["picture_label"].config(image=image)
@@ -94,7 +98,7 @@ def hideImage():
     """Clear the picture label."""
     game["picture_label"].config(image="")
 
-def displayMenu():
+def displayMenu():  # To show the user the different levels to chosse from.
     """Show the difficulty level menu at the start of the quiz."""
     clearWindow()
     addTitle("DIFFICULTY LEVEL", "black", "white", "yellow")
