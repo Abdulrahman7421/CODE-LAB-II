@@ -53,15 +53,22 @@ def loadImage(filename):
     
 correct_image = loadImage("correct.png")
 wrong_image = loadImage("wrong.png")
+background_image = loadImage("background.png")
 
 app_icon = loadImage("icon.png")   # We use the icon for the windows
 if app_icon is not None:
     root.iconphoto(True, app_icon)
 
+background_label = Label(root, bg="black")
+if background_image is not None:
+    background_label.config(image=background_image)
+background_label.place(x=0, y=0, relwidth=1, relheight=1)
+
 def clearWindow():
-    """Remove everything from the window so a new screen can be drawn."""
     for widget in root.winfo_children():
-        widget.destroy()
+        if widget is not background_label:
+            widget.destroy()
+    background_label.lower()
 
 def addTitle(text, background="yellow", text_color="blue", outline=None):  # We add our outline colour for the title.
     """Put a coloured title at the top of the screen (with an optional coloured outline)."""
