@@ -8,6 +8,12 @@ root.title("student manager")
 root.geometry("700x500")
 root.resizable(0, 0)
 
+try:
+    app_icon = PhotoImage(file="student_icon.png")# We use the icon for the windows
+    root.iconphoto(True, app_icon)
+except TclError:
+    pass
+
 
 
 def loadStudents():
@@ -208,8 +214,6 @@ def addStudent(): # We ask the user for the student details and add them to the 
     saveStudents()
     showText("Student added:\n\n" + formatStudent(student))
 
-
-
 def deleteStudent():
     student = selectStudent()
     if student is None:
@@ -219,7 +223,6 @@ def deleteStudent():
         students.remove(student)
         saveStudents()
         showText("Deleted " + student[1] + " (" + str(student[0]) + ").")
-
 
 def updateStudent():
     student = selectStudent()
